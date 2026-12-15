@@ -50,3 +50,18 @@ test('each skill links to usable JSON request examples', () => {
     }
   }
 });
+
+test('the Research example runs an exact saved version with a UTC cutoff and bounded polling', () => {
+  const reference = readFileSync(new URL('irich-research/references/bounded-study.md', skills), 'utf8');
+  const calls = [...reference.matchAll(/^```json\n([\s\S]+?)\n```$/gm)]
+    .map(([, block]) => JSON.parse(block));
+  assert.ok(calls.some(({ name, arguments: args }) =>
+    name === 'get_schema' && args.kind === 'research_dataset' && args.version === 1));
+  assert.deepEqual(calls.find(({ name }) => name === 'run_query')?.arguments, {
+    input: { kind: 'saved', reference: { kind: 'query', id: 'QUERY_ID', version: { version: 1 } } },
+    parameters: { through: { type: 'date', value: '2026-12-15' } },
+  });
+  assert.ok(calls.some(({ name, arguments: args }) => name === 'get_query_run' && args.status_only));
+  assert.match(reference, /result_restricted/);
+  assert.match(reference, /100 rows/);
+});

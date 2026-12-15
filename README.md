@@ -7,7 +7,7 @@ Optional instructions for AI clients that already connect to [i.rich Remote MCP]
 | [irich-analytics](skills/irich-analytics/SKILL.md) | Direct wallet, token, pool, sector, Hedge and Wrapped questions |
 | [irich-boards](skills/irich-boards/SKILL.md) | Board templates, temporary runs, saved boards and reports |
 | [irich-lists](skills/irich-lists/SKILL.md) | Typed watchlists, previews, enrichment and list bindings |
-| [irich-research](skills/irich-research/SKILL.md) | Reproducible studies with a defined sample, dates and coverage |
+| [irich-research](skills/irich-research/SKILL.md) | SQL, versioned Datasets, UTC cutoffs and bounded research results |
 
 ## Install from a local checkout
 
@@ -22,5 +22,7 @@ The skills provide guidance. Account permissions come from the MCP connection yo
 ## Use the examples
 
 Each reference contains MCP `tools/call` parameters with `name` and `arguments`. With an integrated client, select that tool and pass the arguments. Use MCP `tools/list` for the callable inventory, `search_catalog` to find relevant analytics, datasets and templates, and `get_schema` for the current contract. Treat the references as sample requests. For your own research, use the intended addresses, scope and dates.
+
+Use the [Research guide](https://docs.i.rich/research/) to move between the browser, Remote MCP and a local CLI checkout. Open [Research import](https://i.rich/research/import) to upload files from the browser. MCP provides authorized samples and can return a Research link for the user to open.
 
 Run `node --test` to check the manifests, reference links and JSON request structure.
